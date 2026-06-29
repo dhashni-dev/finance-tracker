@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — FinanceIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/signup.css" />
+</head>
+<body class="signup-body">
+
+  <!-- Theme toggle -->
+  <button class="floating-theme-btn" id="authThemeBtn" aria-label="Toggle theme">🌙</button>
+
+  <div class="signup-page">
+
+    <!-- ── Centered card ── -->
+    <div class="signup-card" role="main">
+
+      <!-- Logo -->
+      <div class="sc-logo">
+        <div class="sc-logo-icon">💰</div>
+        <span class="sc-logo-text">FinanceIQ</span>
+      </div>
+
+      <!-- Header -->
+      <div class="sc-header">
+        <h1 class="sc-title">Create your account</h1>
+        <p class="sc-subtitle">Start managing your finances smarter — free forever.</p>
+      </div>
+
+      <!-- Demo badge -->
+      <div class="sc-demo-badge">
+        <span class="sc-demo-dot"></span>
+        Demo project &mdash; credentials stored in LocalStorage only.
+      </div>
+
+      <!-- Form -->
+      <form id="signupForm" class="sc-form" novalidate autocomplete="off">
+
+        <div class="sc-field">
+          <label for="signupName">Full Name</label>
+          <div class="sc-input-wrap" id="wrap-signupName">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+            </svg>
+            <input type="text" id="signupName" name="fullName"
+                   placeholder="Jane Smith" maxlength="60" autocomplete="name" />
+          </div>
+          <span class="sc-error" id="signupNameError" role="alert"></span>
+        </div>
+
+        <div class="sc-field">
+          <label for="signupEmail">Email address</label>
+          <div class="sc-input-wrap" id="wrap-signupEmail">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+            <input type="email" id="signupEmail" name="email"
+                   placeholder="jane@example.com" maxlength="80" autocomplete="email" />
+          </div>
+          <span class="sc-error" id="signupEmailError" role="alert"></span>
+        </div>
+
+        <div class="sc-field">
+          <label for="signupUsername">Username</label>
+          <div class="sc-input-wrap" id="wrap-signupUsername">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd"/>
+            </svg>
+            <input type="text" id="signupUsername" name="username"
+                   placeholder="jane_smith" maxlength="30" autocomplete="username" />
+          </div>
+          <span class="sc-error" id="signupUsernameError" role="alert"></span>
+        </div>
+
+        <div class="sc-field">
+          <label for="signupCountry">Country</label>
+          <div class="sc-input-wrap" id="wrap-signupCountry">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 108 8 8 8 0 00-8-8zm0 14a6 6 0 110-12 6 6 0 010 12zm1-9h-2v4H6v2h3v4h2v-4h3v-2h-3V7z"/>
+            </svg>
+            <select id="signupCountry" name="country">
+              <option value="">Select your country</option>
+              <option value="US">United States</option>
+              <option value="IN">India</option>
+              <option value="GB">United Kingdom</option>
+              <option value="AE">United Arab Emirates</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+              <option value="EU">European Union</option>
+              <option value="JP">Japan</option>
+              <option value="SG">Singapore</option>
+              <option value="ZA">South Africa</option>
+              <option value="NG">Nigeria</option>
+              <option value="PK">Pakistan</option>
+              <option value="BD">Bangladesh</option>
+              <option value="LK">Sri Lanka</option>
+              <option value="MY">Malaysia</option>
+              <option value="PH">Philippines</option>
+              <option value="NZ">New Zealand</option>
+            </select>
+          </div>
+          <span class="sc-error" id="signupCountryError" role="alert"></span>
+        </div>
+
+        <div class="sc-field">
+          <label for="signupPassword">Password</label>
+          <div class="sc-input-wrap" id="wrap-signupPassword">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+            </svg>
+            <input type="password" id="signupPassword" name="password"
+                   placeholder="Min. 6 characters" autocomplete="new-password" />
+            <button type="button" class="sc-toggle-pw" data-target="signupPassword"
+                    aria-label="Show password">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Strength meter -->
+          <div class="sc-strength">
+            <div class="sc-strength-segments">
+              <div class="sc-seg" id="seg1"></div>
+              <div class="sc-seg" id="seg2"></div>
+              <div class="sc-seg" id="seg3"></div>
+              <div class="sc-seg" id="seg4"></div>
+            </div>
+            <span class="sc-strength-label" id="strengthLabel"></span>
+          </div>
+          <span class="sc-error" id="signupPasswordError" role="alert"></span>
+        </div>
+
+        <div class="sc-field">
+          <label for="signupConfirm">Confirm password</label>
+          <div class="sc-input-wrap" id="wrap-signupConfirm">
+            <svg class="sc-input-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+            </svg>
+            <input type="password" id="signupConfirm" name="confirmPassword"
+                   placeholder="Repeat your password" autocomplete="new-password" />
+            <button type="button" class="sc-toggle-pw" data-target="signupConfirm"
+                    aria-label="Show confirm password">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+          </div>
+          <span class="sc-error" id="signupConfirmError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="sc-submit" id="sc-submit-btn">
+          <span class="sc-submit-text">Create Account</span>
+          <svg class="sc-submit-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+      </form>
+
+      <!-- Sign in link -->
+      <p class="sc-signin-link">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </p>
+
+    </div>
+    <!-- end .signup-card -->
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    /* ── Theme init ── */
+    (function () {
+      const btn  = document.getElementById('authThemeBtn');
+      const html = document.documentElement;
+      html.dataset.theme = Storage.getTheme();
+      btn.textContent = html.dataset.theme === 'dark' ? '☀️' : '🌙';
+      btn.addEventListener('click', () => {
+        const dark = html.dataset.theme === 'dark';
+        html.dataset.theme = dark ? 'light' : 'dark';
+        Storage.setTheme(html.dataset.theme);
+        btn.textContent = dark ? '🌙' : '☀️';
+      });
+    })();
+
+    /* ── Wire toggle-pw buttons ── */
+    document.querySelectorAll('.sc-toggle-pw').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById(btn.dataset.target);
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.setAttribute('aria-label', inp.type === 'password' ? 'Show password' : 'Hide password');
+        btn.style.opacity = inp.type === 'text' ? '1' : '';
+      });
+    });
+
+    /* ── Strength bar (segment style) ── */
+    document.getElementById('signupPassword').addEventListener('input', function () {
+      const v = this.value;
+      let score = 0;
+      if (v.length >= 8)          score++;
+      if (/[A-Z]/.test(v))        score++;
+      if (/[0-9]/.test(v))        score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+
+      const colors = ['', '#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      for (let i = 1; i <= 4; i++) {
+        const seg = document.getElementById('seg' + i);
+        seg.style.background = i <= score ? colors[score] : 'var(--sc-seg-bg)';
+      }
+      const lbl = document.getElementById('strengthLabel');
+      lbl.textContent = v.length ? labels[score] : '';
+      lbl.style.color = colors[score] || '';
+    });
+
+    /* ── Field error clearing (map old IDs to new wrapper IDs) ── */
+    ['signupName','signupEmail','signupUsername','signupPassword','signupConfirm'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', () => {
+        const wrap = document.getElementById('wrap-' + id);
+        if (wrap) wrap.classList.remove('sc-error-state');
+        const errEl = document.getElementById(id + 'Error');
+        if (errEl) errEl.textContent = '';
+      });
+    });
+  </script>
+</body>
+</html>

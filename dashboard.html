@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — FinanceIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ── SIDEBAR ─────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">💰</span>
+        <span class="logo-text">FinanceIQ</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close">✕</button>
+    </div>
+
+    <!-- User profile chip -->
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name"  id="userName">Loading…</div>
+        <div class="user-handle" id="userHandle">@username</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="expenses">
+        <span class="nav-icon">📋</span> Expenses
+      </a>
+      <a href="#" class="nav-item" data-section="income">
+        <span class="nav-icon">💵</span> Income
+      </a>
+      <a href="#" class="nav-item" data-section="budget">
+        <span class="nav-icon">🎯</span> Budget
+      </a>
+      <a href="#" class="nav-item" data-section="analytics">
+        <span class="nav-icon">📈</span> Analytics
+      </a>
+      <a href="#" class="nav-item" data-section="profile">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+      <button class="logout-btn" id="logoutBtn">
+        <span>🚪</span> Logout
+      </button>
+      <button class="logout-btn btn-danger" id="sidebarDeleteAccountBtn" style="margin-top:8px;">
+        <span>🗑️</span> Delete Account
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN WRAPPER ────────────────────────── -->
+  <div class="main-wrapper">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" id="exportExpBtn">⬇ Export</button>
+        <button class="btn btn-primary btn-sm" id="quickAddBtn">+ Add Expense</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ══════════════════════════════════════
+           DASHBOARD SECTION
+      ══════════════════════════════════════ -->
+      <section class="section active" id="section-dashboard">
+        <div class="section-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="section-subtitle" id="dashGreeting">Good morning — here's your overview</p>
+          </div>
+        </div>
+
+        <!-- Stats grid (8 cards) -->
+        <div class="stats-grid">
+          <div class="stat-card stat-income">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <p class="stat-label">Total Income</p>
+              <p class="stat-value" id="statTotalIncome">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-expense">
+            <div class="stat-icon">💸</div>
+            <div class="stat-info">
+              <p class="stat-label">Total Expenses</p>
+              <p class="stat-value" id="statTotalExpenses">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-balance">
+            <div class="stat-icon">⚖️</div>
+            <div class="stat-info">
+              <p class="stat-label">Balance</p>
+              <p class="stat-value" id="statBalance">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-budget">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-info">
+              <p class="stat-label">Monthly Budget</p>
+              <p class="stat-value" id="statMonthlyBudget">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-remaining">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-info">
+              <p class="stat-label">Budget Remaining</p>
+              <p class="stat-value" id="statBudgetRemaining">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-transactions">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-info">
+              <p class="stat-label">Transactions</p>
+              <p class="stat-value" id="statTransactions">0</p>
+            </div>
+          </div>
+          <div class="stat-card stat-highest">
+            <div class="stat-icon">⬆️</div>
+            <div class="stat-info">
+              <p class="stat-label">Highest Expense</p>
+              <p class="stat-value" id="statHighest">$0.00</p>
+            </div>
+          </div>
+          <div class="stat-card stat-month">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <p class="stat-label">This Month</p>
+              <p class="stat-value" id="statMonthSpend">$0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget progress overview -->
+        <div class="card budget-overview-card" id="budgetOverviewCard">
+          <div class="card-header">
+            <h2>Monthly Budget Overview</h2>
+            <span class="budget-pct-badge" id="budgetPctBadge">0% used</span>
+          </div>
+          <div class="budget-overview-body">
+            <div class="progress-bar-track budget-overview-track">
+              <div class="progress-bar-fill" id="budgetOverviewFill" style="width:0%"></div>
+            </div>
+            <div class="budget-overview-labels">
+              <span id="budgetSpentLabel">Spent: $0.00</span>
+              <span id="budgetLimitLabel">Budget: Not set</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-header"><h2>Spending by Category</h2></div>
+            <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>Monthly Summary</h2>
+              <select id="monthlyYear" class="select-sm"></select>
+            </div>
+            <div class="chart-container"><canvas id="monthlyChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Recent transactions -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Transactions</h2>
+            <a href="#" class="link-action" data-goto="expenses">View All →</a>
+          </div>
+          <div id="recentExpensesList"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           EXPENSES SECTION
+      ══════════════════════════════════════ -->
+      <section class="section" id="section-expenses">
+        <div class="section-header">
+          <h1>Expenses</h1>
+          <p class="section-subtitle">Manage and track where your money goes</p>
+        </div>
+
+        <!-- Add / Edit form -->
+        <div class="card" id="addExpenseCard">
+          <div class="card-header">
+            <h2 id="formTitle">Add New Expense</h2>
+            <button class="btn-icon" id="toggleForm" aria-label="Toggle form">▲</button>
+          </div>
+          <form class="expense-form" id="expenseForm">
+            <input type="hidden" id="editId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="expenseTitle">Expense Title *</label>
+                <input type="text" id="expenseTitle" placeholder="e.g. Grocery shopping" maxlength="60" />
+                <span class="field-error" id="titleError"></span>
+              </div>
+              <div class="form-group">
+                <label for="expenseAmount">Amount *</label>
+                <div class="input-prefix">
+                  <span data-currency-prefix>$</span>
+                  <input type="number" id="expenseAmount" placeholder="0.00" min="0.01" step="0.01" />
+                </div>
+                <span class="field-error" id="amountError"></span>
+              </div>
+              <div class="form-group">
+                <label for="expenseCategory">Category *</label>
+                <select id="expenseCategory">
+                  <option value="">Select category</option>
+                  <option value="Food">🍔 Food</option>
+                  <option value="Transport">🚗 Transport</option>
+                  <option value="Shopping">🛍️ Shopping</option>
+                  <option value="Bills">🧾 Bills</option>
+                  <option value="Entertainment">🎬 Entertainment</option>
+                  <option value="Education">📚 Education</option>
+                  <option value="Health">🏥 Health</option>
+                  <option value="Other">📦 Other</option>
+                </select>
+                <span class="field-error" id="categoryError"></span>
+              </div>
+              <div class="form-group">
+                <label for="expenseDate">Date *</label>
+                <input type="date" id="expenseDate" />
+                <span class="field-error" id="dateError"></span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelEdit" style="display:none">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Add Expense</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filters -->
+        <div class="card filters-card">
+          <div class="filters-row">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="searchInput" placeholder="Search expenses…" />
+            </div>
+            <select id="filterCategory" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education">Education</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="date" id="filterDateFrom" class="filter-date" title="From date" />
+            <input type="date" id="filterDateTo"   class="filter-date" title="To date" />
+            <button class="btn btn-ghost btn-sm" id="clearFilters">Clear</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="expense-table">
+              <thead>
+                <tr>
+                  <th data-sort="title">Title <span class="sort-icon">⇅</span></th>
+                  <th data-sort="amount">Amount <span class="sort-icon">⇅</span></th>
+                  <th data-sort="category">Category <span class="sort-icon">⇅</span></th>
+                  <th data-sort="date">Date <span class="sort-icon">⇅</span></th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">🧾</div>
+              <h3>No expenses yet</h3>
+              <p>Add your first expense using the form above.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           INCOME SECTION
+      ══════════════════════════════════════ -->
+      <section class="section" id="section-income">
+        <div class="section-header">
+          <h1>Income</h1>
+          <p class="section-subtitle">Track all your income sources</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 id="incomeFormTitle">Add Income</h2></div>
+          <form class="expense-form" id="incomeForm">
+            <input type="hidden" id="editIncomeId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="incomeSource">Source *</label>
+                <input type="text" id="incomeSource" placeholder="e.g. Salary" maxlength="60" />
+                <span class="field-error" id="incomeSourceError"></span>
+              </div>
+              <div class="form-group">
+                <label for="incomeAmount">Amount *</label>
+                <div class="input-prefix">
+                  <span data-currency-prefix>$</span>
+                  <input type="number" id="incomeAmount" placeholder="0.00" min="0.01" step="0.01" />
+                </div>
+                <span class="field-error" id="incomeAmountError"></span>
+              </div>
+              <div class="form-group">
+                <label for="incomeDate">Date *</label>
+                <input type="date" id="incomeDate" />
+                <span class="field-error" id="incomeDateError"></span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelIncomeEdit" style="display:none">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="incomeSubmitBtn">Add Income</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Income History</h2>
+            <button class="btn btn-outline btn-sm" id="exportIncBtn">⬇ Export CSV</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="expense-table">
+              <thead>
+                <tr><th>Source</th><th>Amount</th><th>Date</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="incomeTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="incomeEmptyState">
+              <div class="empty-icon">💵</div>
+              <h3>No income recorded</h3>
+              <p>Add your first income entry above.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           BUDGET SECTION
+      ══════════════════════════════════════ -->
+      <section class="section" id="section-budget">
+        <div class="section-header">
+          <h1>Budget</h1>
+          <p class="section-subtitle">Set monthly limits and stay on track</p>
+        </div>
+
+        <!-- Global monthly budget -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><h2>Overall Monthly Budget</h2></div>
+          <div class="expense-form">
+            <div class="form-grid" style="margin-bottom:0">
+              <div class="form-group">
+                <label for="globalBudgetInput" id="globalBudgetLabel">Monthly Budget ($)</label>
+                <div class="input-prefix">
+                  <span data-currency-prefix>$</span>
+                  <input type="number" id="globalBudgetInput" placeholder="e.g. 3000" min="0" step="1" />
+                </div>
+              </div>
+              <div class="form-group" style="justify-content:flex-end">
+                <label>&nbsp;</label>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-primary" id="saveGlobalBudget">Save Budget</button>
+                  <button class="btn btn-ghost" id="deleteGlobalBudget">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-category budgets -->
+        <div class="budget-grid" id="budgetGrid"></div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           ANALYTICS SECTION
+      ══════════════════════════════════════ -->
+      <section class="section" id="section-analytics">
+        <div class="section-header">
+          <h1>Analytics</h1>
+          <p class="section-subtitle">Deep dive into your spending patterns</p>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-header"><h2>Expense Breakdown</h2></div>
+            <div class="chart-container"><canvas id="analyticsDonut"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header"><h2>Income vs Expenses (6 months)</h2></div>
+            <div class="chart-container"><canvas id="incomeVsExpense"></canvas></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-header"><h2>Monthly Trend</h2></div>
+            <div class="chart-container"><canvas id="monthlyTrendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Monthly Financial Summary</h2></div>
+            <div id="monthlySummaryTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           PROFILE SECTION
+      ══════════════════════════════════════ -->
+      <section class="section" id="section-profile">
+        <div class="section-header">
+          <h1>Profile</h1>
+          <p class="section-subtitle">Your account information</p>
+        </div>
+
+        <div class="profile-layout">
+          <div class="card profile-card">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" id="profileAvatar">?</div>
+              <div>
+                <div class="profile-name"  id="profileName">—</div>
+                <div class="profile-since" id="profileSince">Member since —</div>
+              </div>
+            </div>
+
+            <div class="profile-info-grid">
+              <div class="profile-info-item">
+                <span class="profile-info-label">Full Name</span>
+                <span class="profile-info-value" id="profileFullName">—</span>
+              </div>
+              <div class="profile-info-item">
+                <span class="profile-info-label">Email</span>
+                <span class="profile-info-value" id="profileEmail">—</span>
+              </div>
+              <div class="profile-info-item">
+                <span class="profile-info-label">Username</span>
+                <span class="profile-info-value" id="profileUsername">—</span>
+              </div>
+              <div class="profile-info-item">
+                <span class="profile-info-label">Total Expenses</span>
+                <span class="profile-info-value" id="profileExpCount">0</span>
+              </div>
+              <div class="profile-info-item">
+                <span class="profile-info-label">Total Income Records</span>
+                <span class="profile-info-value" id="profileIncCount">0</span>
+              </div>
+            </div>
+
+            <div style="margin-top:24px; display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn btn-outline" id="exportAllBtn">⬇ Export All Data</button>
+              <button class="btn btn-danger" id="profileLogoutBtn">🚪 Logout</button>
+              <button class="btn btn-danger" id="deleteAccountBtn">🗑️ Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── DELETE MODAL ─────────────────────────── -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3>Confirm Delete</h3>
+      <p id="modalMessage">This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost"   id="modalCancel">Cancel</button>
+        <button class="btn btn-danger"  id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOGOUT CONFIRM MODAL ─────────────────── -->
+  <div class="modal-overlay" id="logoutModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-icon">🚪</div>
+      <h3>Log Out?</h3>
+      <p>You'll need to sign in again to access your dashboard.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost"    id="logoutCancel">Stay</button>
+        <button class="btn btn-primary"  id="logoutConfirm">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
